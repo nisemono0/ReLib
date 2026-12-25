@@ -55,7 +55,7 @@ void LogDialog::saveLogButton_pressed() {
 
     QString save_path = QString();
     if (file_dialog.exec()) {
-        save_path = file_dialog.selectedFiles()[0];
+        save_path = file_dialog.selectedFiles().at(0);
     }
 
     if (Utils::Str::isNullOrEmpty(save_path)) {

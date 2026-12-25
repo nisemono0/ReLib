@@ -7,7 +7,7 @@
 
 #include <QThread>
 #include <QtMinMax>
-#include <QtConcurrent>
+#include <QtConcurrentMap>
 #include <QFuture>
 #include <QJsonObject>
 #include <QVariantMap>
@@ -102,7 +102,7 @@ void ZipWorker::receive_getDirJsonInfo_request(const QString &dir_path, const QS
         auto mapped_batch_results = QtConcurrent::blockingMapped(batch_file_list, [this, db_file_path_list](const QString &file_path) {
                 return this->getZipInfo(file_path, db_file_path_list);
                 });
-        for (auto batch_results_it : mapped_batch_results) {
+        for (const auto &batch_results_it : std::as_const(mapped_batch_results)) {
             if (!batch_results_it.is_error) {
                 zip_data_list.append(batch_results_it.zip_data);
                 Log::info(QStringLiteral("[ZipWorker:Add] %1").arg(batch_results_it.zip_data.file_path));

@@ -19,7 +19,7 @@ void LibraryModel::setMangaList(const QList<Manga> &manga_list) {
     beginResetModel();
 
     this->manga_list->clear();
-    for (auto it : manga_list) {
+    for (const auto &it : manga_list) {
         this->manga_list->append(it);
     }
 

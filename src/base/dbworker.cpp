@@ -12,7 +12,7 @@
 #include <QSqlError>
 #include <QtMinMax>
 #include <QThread>
-#include <QtConcurrent>
+#include <QtConcurrentMap>
 
 
 DBWorker::DBWorker(QObject *parent) : QObject(parent) {

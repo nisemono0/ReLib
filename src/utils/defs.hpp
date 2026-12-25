@@ -35,9 +35,9 @@ struct NumberImage {
 };
 
 namespace App {
-    static const QString AppName   = QStringLiteral("ReLib");
-    static const QString OrgName   = QStringLiteral("ReLib");
-    static const QString Style     = QStringLiteral("Fusion");
+    inline const QString AppName   = QStringLiteral("ReLib");
+    inline const QString OrgName   = QStringLiteral("ReLib");
+    inline const QString Style     = QStringLiteral("Fusion");
     static int CursorBlinkInterval = 0;
 };
 
@@ -46,12 +46,12 @@ namespace ImageOptions {
 };
 
 namespace DBOptions {
-    static const QString DBDriver      = QStringLiteral("QSQLITE");
-    static const QString CreateConName = QStringLiteral("ReLib_CREATE_DB_CON");
-    static const QString ConName       = QStringLiteral("ReLib_DB_CON");
-    static const QString TableName     = QStringLiteral("ReLib");
+    inline const QString DBDriver      = QStringLiteral("QSQLITE");
+    inline const QString CreateConName = QStringLiteral("ReLib_CREATE_DB_CON");
+    inline const QString ConName       = QStringLiteral("ReLib_DB_CON");
+    inline const QString TableName     = QStringLiteral("ReLib");
     // CREATE DB QUERY
-    static const QString CreateDBQuery = QStringLiteral(
+    inline const QString CreateDBQuery = QStringLiteral(
             "CREATE TABLE IF NOT EXISTS %1 "
             "(id INTEGER NOT NULL PRIMARY KEY, "
             "file_hash TEXT NOT NULL UNIQUE, "
@@ -60,7 +60,7 @@ namespace DBOptions {
     // INSERT UPDATE
     // IF file_hash exists, update file_path, info_json only if they differ from the ones inserted
     // IF file_path exists, update file_hash, info_json only if they differ from the ones inserted
-    static const QString InsertDBQuery = QStringLiteral(
+    inline const QString InsertDBQuery = QStringLiteral(
             "INSERT INTO %1 (file_hash, file_path, info_json) "
             "VALUES (:file_hash, :file_path, :info_json) "
             "ON CONFLICT (file_hash) DO UPDATE SET "
@@ -70,13 +70,13 @@ namespace DBOptions {
             "file_hash=excluded.file_hash, info_json=excluded.info_json "
             "WHERE excluded.file_hash!=file_hash OR excluded.info_json!=info_json;").arg(DBOptions::TableName);
     // DELETE from database on file_hash
-    static const QString DeleteDBQuery = QStringLiteral(
+    inline const QString DeleteDBQuery = QStringLiteral(
             "DELETE FROM %1 "
             "WHERE file_hash=:file_hash;").arg(DBOptions::TableName);
     // SELECt all besides primary key from database
-    static const QString SelectAllDBQuery = QStringLiteral(
+    inline const QString SelectAllDBQuery = QStringLiteral(
             "SELECT file_hash, file_path, info_json FROM %1;").arg(DBOptions::TableName);
-    static const QString SelectPathQuery = QStringLiteral(
+    inline const QString SelectPathQuery = QStringLiteral(
             "SELECT file_path FROM %1;").arg(DBOptions::TableName);
 };
 
@@ -85,7 +85,7 @@ namespace FileDialog {
 };
 
 namespace ZipInfo {
-    static const QString InfoJson = QStringLiteral("info.json");
+    inline const QString InfoJson = QStringLiteral("info.json");
 };
 
 namespace BatchSize {

@@ -234,7 +234,7 @@ QString MainWindow::selectFile(const FileDialog::FileDialog DIALOG_TYPE) {
     }
 
     if (file_dialog.exec()) {
-        return file_dialog.selectedFiles()[0];
+        return file_dialog.selectedFiles().at(0);
     }
     return QString();
 }

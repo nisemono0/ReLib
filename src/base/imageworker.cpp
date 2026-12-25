@@ -13,7 +13,7 @@
 #include <QStringList>
 #include <QByteArrayList>
 #include <QThread>
-#include <QtConcurrent>
+#include <QtConcurrentMap>
 #include <QtMinMax>
 
 
@@ -127,7 +127,7 @@ void ImageWorker::receive_getArchiveImages_request(const QString &file_path) {
                 return this->getPixmapFromData(number_image);
                 });
 
-        for (auto batch_results_it : mapped_batch_results) {
+        for (const auto &batch_results_it : std::as_const(mapped_batch_results)) {
             // If we couldnt load a pixmap, stop everything
             if (batch_results_it.pixmap.isNull()) {
                 zip_archive.close();

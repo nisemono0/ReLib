@@ -61,8 +61,8 @@ QModelIndex LibraryModelProxy::getRandomIndex() {
 }
 
 bool LibraryModelProxy::searchItemData(const QStringList &search_list, const QStringList &data_list) const {
-    for (auto search_string : search_list) {
-        for (auto data_item : data_list) {
+    for (const auto &search_string : search_list) {
+        for (const auto &data_item : data_list) {
             if (data_item.contains(search_string.trimmed(), Qt::CaseInsensitive)) {
                 return true;
             }
@@ -79,7 +79,7 @@ bool LibraryModelProxy::filterAcceptsRow(int source_row, const QModelIndex &sour
 
     bool is_item_found = true;
 
-    for (auto re_match : this->search_regex.globalMatch(search_string)) {
+    for (const auto &re_match : this->search_regex.globalMatch(search_string)) {
         // capture(0) contains the whole matched text, ex: artist:{a1, a2}
         // capture(1) contains the namespace text, ex: artist:
         // capture(2) contains the text inside {}, ex: a1, a2

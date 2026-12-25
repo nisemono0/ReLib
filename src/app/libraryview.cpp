@@ -104,7 +104,7 @@ QString LibraryView::getSelectedItemsData(LibraryModel::LibraryRole role) {
         return QString();
     } else if (selected_idxs.length() > 1) {
         QString item_data = "";
-        for (auto idx : selected_idxs) {
+        for (const auto &idx : std::as_const(selected_idxs)) {
             item_data.append(QStringLiteral("%1\n").arg(idx.data(role).toStringList().join(QStringLiteral("; "))));
         }
         return item_data;
@@ -308,7 +308,8 @@ void LibraryView::copy_tags_action_triggered() {
 
 void LibraryView::remove_manga_action_triggered() {
     QStringList hash_list = QStringList();
-    for (auto idx : this->selectedIndexes()) {
+    QModelIndexList selected_idxs = this->selectedIndexes();
+    for (const auto &idx : std::as_const(selected_idxs)) {
         hash_list.append(idx.data(LibraryModel::FileHash).toString());
     }
     if (!hash_list.isEmpty()) {

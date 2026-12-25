@@ -27,48 +27,48 @@ SearchCompleter::~SearchCompleter() {
 }
 
 void SearchCompleter::setCompleterData(const QList<Manga> &data) {
-    for (auto manga : data) {
+    for (const auto &manga : data) {
         if (!this->hasEntry(SearchCompleter::Title, manga.title)) {
             this->insertEntry(SearchCompleter::Title, manga.title);
         }
 
-        for (auto artist : manga.artist) {
+        for (const auto &artist : manga.artist) {
             if (!this->hasEntry(SearchCompleter::Artist, artist)) {
                 this->insertEntry(SearchCompleter::Artist, artist);
             }
         }
 
-        for (auto parody : manga.parody) {
+        for (const auto &parody : manga.parody) {
             if (!this->hasEntry(SearchCompleter::Parody, parody)) {
                 this->insertEntry(SearchCompleter::Parody, parody);
             }
         }
 
-        for (auto circle : manga.circle) {
+        for (const auto &circle : manga.circle) {
             if (!this->hasEntry(SearchCompleter::Circle, circle)) {
                 this->insertEntry(SearchCompleter::Circle, circle);
             }
         }
 
-        for (auto magazine : manga.magazine) {
+        for (const auto &magazine : manga.magazine) {
             if (!this->hasEntry(SearchCompleter::Magazine, magazine)) {
                 this->insertEntry(SearchCompleter::Magazine, magazine);
             }
         }
 
-        for (auto event : manga.event) {
+        for (const auto &event : manga.event) {
             if (!this->hasEntry(SearchCompleter::Event, event)) {
                 this->insertEntry(SearchCompleter::Event, event);
             }
         }
 
-        for (auto publisher : manga.publisher) {
+        for (const auto &publisher : manga.publisher) {
             if (!this->hasEntry(SearchCompleter::Publisher, publisher)) {
                 this->insertEntry(SearchCompleter::Publisher, publisher);
             }
         }
 
-        for (auto tags : manga.tags) {
+        for (const auto &tags : manga.tags) {
             if (!this->hasEntry(SearchCompleter::Tags, tags)) {
                 this->insertEntry(SearchCompleter::Tags, tags);
             }

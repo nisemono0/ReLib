@@ -328,7 +328,7 @@ void SearchPlainTextEdit::searchPlainTextEdit_textChanged() {
         return;
     }
 
-    for (auto re_match : this->completer_regex.globalMatch(text)) {
+    for (const auto &re_match : this->completer_regex.globalMatch(text)) {
         // capture(0) contains the whole matched text, ex: artist:{a1, a2}
         // capture(1) contains the namespace text, ex: artist:
         // capture(2) contains the text inside {}, ex: a1, a2
@@ -356,7 +356,7 @@ void SearchPlainTextEdit::searchPlainTextEdit_cursorPositionChanged() {
     bool is_inside_brace = false;
 
     QString text = this->toPlainText();
-    for (auto re_match : this->completer_regex.globalMatch(text)) {
+    for (const auto &re_match : this->completer_regex.globalMatch(text)) {
         QString whole_text = re_match.captured(0);
         QString namespace_text = re_match.captured(1);
         QString tags_text = re_match.captured(2);
@@ -378,7 +378,7 @@ void SearchPlainTextEdit::receive_completerText(const QString &completer_text) {
 
     QString last_prefix = this->search_completer->splitPath(
             this->search_completer->completionPrefix()
-            ).last();
+            ).constLast();
     if (last_prefix.isEmpty()) {
         return;
     }
