@@ -55,6 +55,8 @@ qt_add_executable(ReLib
     src/utils/json.hpp
     src/utils/str.cpp
     src/utils/str.hpp
+    src/utils/theme.cpp
+    src/utils/theme.hpp
     src/utils/zip.cpp
     src/utils/zip.hpp
 )

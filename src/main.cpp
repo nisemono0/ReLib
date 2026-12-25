@@ -1,6 +1,9 @@
 #include "gui/mainwindow.hpp"
+
 #include "base/settings.hpp"
+
 #include "utils/defs.hpp"
+#include "utils/theme.hpp"
 
 #include <QApplication>
 
@@ -16,6 +19,7 @@ int main (int argc, char *argv[]) {
     Settings::loadSettings();
 
     app.setStyle(App::Style);
+    app.setPalette(Theme::dark());
 
     MainWindow main_window;
 
