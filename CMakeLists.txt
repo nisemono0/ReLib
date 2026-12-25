@@ -1,9 +1,20 @@
 cmake_minimum_required(VERSION 3.16)
 project(ReLib LANGUAGES CXX)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Widgets
+    Sql
+    Concurrent
+)
+
+find_package(QuaZip-Qt6)
+
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(ReLib
@@ -61,12 +72,15 @@ qt_add_executable(ReLib
     src/utils/zip.hpp
 )
 
-target_sources(ReLib
-    PRIVATE
+qt_add_ui(ReLib
+    INCLUDE_PREFIX "ui"
+    SOURCES
         src/gui/ui/logdialog.ui
         src/gui/ui/mainwindow.ui
         src/gui/ui/mangainfodialog.ui
 )
+
+target_include_directories(ReLib PUBLIC ${CMAKE_SOURCE_DIR}/src)
 
 qt_add_resources(ReLib_resources src/gui/theme/mouse-next-prev.qrc)
 target_sources(ReLib
@@ -79,15 +93,10 @@ target_link_libraries(ReLib
         Qt::Core
         Qt::Gui
         Qt::Widgets
+        Qt::Sql
+        Qt::Concurrent
+        QuaZip::QuaZip
 )
-
-# !!! cmakeconf.sh !!!
-find_package(Qt6 REQUIRED COMPONENTS Sql)
-find_package(Qt6 REQUIRED COMPONENTS Concurrent)
-find_package(QuaZip-Qt6)
-
-target_include_directories(ReLib PUBLIC ${CMAKE_SOURCE_DIR}/src)
-target_link_libraries(ReLib PRIVATE Qt::Sql Qt::Concurrent QuaZip::QuaZip)
 
 if(MINGW)
     message(STATUS "Building for Windows (mingw)")
